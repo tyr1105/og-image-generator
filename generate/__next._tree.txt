@@ -1,0 +1,2 @@
+:HL["/og-image-generator/_next/static/chunks/0k.jdw0lig0zm.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"generate","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"JN8o4yctd4oQ3xZ_Ys8wL"}
