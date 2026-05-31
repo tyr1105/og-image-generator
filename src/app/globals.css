@@ -1,5 +1,13 @@
+/**
+ * OG Image Generator - 全局样式
+ *
+ * 引入 Tailwind CSS 框架，并定义全局 CSS 变量和动画。
+ * 使用 Tailwind v4 的 @import 语法引入。
+ */
+
 @import "tailwindcss";
 
+/* ===== CSS 自定义属性（变量） ===== */
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -12,6 +20,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* 深色模式下的变量覆盖 */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,8 +28,78 @@
   }
 }
 
+/* ===== 全局基础样式 ===== */
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== 自定义动画 ===== */
+
+/**
+ * 渐变背景流动动画
+ *
+ * 用于着陆页英雄区的背景渐变效果，
+ * 通过改变 background-position 实现色彩流动。
+ */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===== 滚动条美化 ===== */
+
+/* Webkit 浏览器（Chrome, Safari, Edge）的自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* 深色模式下的滚动条 */
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+  }
+}
+
+/* ===== 文字截断工具类 ===== */
+
+/* 多行文字截断 - 2 行 */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 多行文字截断 - 1 行 */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
